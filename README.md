@@ -2,8 +2,6 @@
 
 A REST API for managing patients, doctors and patient-doctor assignments, built with **Django REST Framework**, **PostgreSQL** and **JWT authentication**.
 
-**Live demo:** `<add your deployed URL here>` &nbsp;|&nbsp; **Swagger docs:** `<your-url>/api/docs/`
-
 ## Features
 
 - JWT authentication (register, login, refresh) using `djangorestframework-simplejwt`
@@ -70,7 +68,7 @@ A unique constraint on `(patient, doctor)` prevents assigning the same doctor to
 | PUT    | `/api/doctors/<id>/`          | Yes (creator) | Update a doctor                                                         |
 | DELETE | `/api/doctors/<id>/`          | Yes (creator) | Delete a doctor                                                         |
 | POST   | `/api/mappings/`              | Yes           | Assign a doctor to one of your patients                                 |
-| GET    | `/api/mappings/`              | Yes           | List all mappings (`?patient=`, `?doctor=`)                             |
+| GET    | `/api/mappings/`              | Yes           | List mappings for your patients (`?patient=`, `?doctor=`)                             |
 | GET    | `/api/mappings/<patient_id>/` | Yes (owner)   | All doctors assigned to a patient                                       |
 | DELETE | `/api/mappings/<id>/`         | Yes (owner)   | Remove a mapping                                                        |
 | GET    | `/api/health/`                | No            | Health check                                                            |
