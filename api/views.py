@@ -167,6 +167,11 @@ class MappingListCreateView(generics.ListCreateAPIView):
     filterset_fields = ["patient", "doctor"]
     ordering_fields = ["created_at"]
 
+    def get_queryset(self):
+        if getattr(self, "swagger_fake_view", False):
+            return PatientDoctorMapping.objects.none()
+        return super().get_queryset().filter(patient__created_by=self.request.user)
+
     def perform_create(self, serializer):
         serializer.save(assigned_by=self.request.user)
 
